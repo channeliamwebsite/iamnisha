@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useTransform, type MotionValue } from "motion/react";
 import { ventures, type Venture } from "@/lib/content";
 import { ease, easeExpo, intro } from "@/lib/motion";
@@ -18,9 +18,9 @@ const layout = [
   { lg: [80, 40], md: [73, 36], depth: 1.15, side: 1, drift: -24, period: 14 },
 ] as const;
 
-type Props = { mx: MotionValue<number>; my: MotionValue<number>; reduce: boolean };
+type Props = { mx: MotionValue<number>; my: MotionValue<number>; reduce: boolean; /** pause the drift */ still: boolean };
 
-export function FloatingPreviews({ mx, my, reduce }: Props) {
+export function FloatingPreviews({ mx, my, reduce, still }: Props) {
   const [active, setActive] = useState<number | null>(null);
 
   return (
@@ -33,6 +33,7 @@ export function FloatingPreviews({ mx, my, reduce }: Props) {
           mx={mx}
           my={my}
           reduce={reduce}
+          still={still}
           active={active}
           setActive={setActive}
         />
@@ -47,6 +48,7 @@ function FloatingCard({
   mx,
   my,
   reduce,
+  still,
   active,
   setActive,
 }: Props & { i: number; venture: Venture; active: number | null; setActive: (i: number | null) => void }) {
@@ -56,6 +58,7 @@ function FloatingCard({
   // Other cards step away from the one in focus.
   const away = active === null || isActive ? 0 : Math.sign(spot.lg[0] - layout[active].lg[0]) * 36;
   const rightAligned = spot.lg[0] > 60;
+  const lastPointer = useRef<string>("mouse");
 
   // Mouse parallax: nearer cards travel further.
   const px = useTransform(mx, (v) => v * 22 * spot.depth);
@@ -83,20 +86,21 @@ function FloatingCard({
       >
         {/* Continuous drift — slow, different period per card for depth */}
         <motion.div
-          animate={reduce ? undefined : { x: [0, spot.drift, 0], y: [0, -6, 0] }}
-          transition={{ duration: spot.period, repeat: Infinity, ease: "easeInOut" }}
+          animate={still ? { x: 0, y: 0 } : { x: [0, spot.drift, 0], y: [0, -6, 0] }}
+          transition={still ? { duration: 0.8, ease } : { duration: spot.period, repeat: Infinity, ease: "easeInOut" }}
         >
           <motion.a
             href={venture.href}
             className="pointer-events-auto block outline-none"
             style={{ transformPerspective: 1200 }}
+            onPointerDown={(e) => (lastPointer.current = e.pointerType)}
             onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
             onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
-            onFocus={() => setActive(i)}
+            onFocus={(e) => e.currentTarget.matches(":focus-visible") && setActive(i)}
             onBlur={() => setActive(null)}
             onClick={(e) => {
               // Touch: first tap opens the card's details, second tap follows the link.
-              if (!isActive && window.matchMedia("(hover: none)").matches) {
+              if (!isActive && lastPointer.current !== "mouse") {
                 e.preventDefault();
                 setActive(i);
               }

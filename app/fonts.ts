@@ -15,15 +15,16 @@ export const inter = Inter({ subsets: ["latin"], variable: "--font-inter", displ
 /** Numbers and statistics. */
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   variable: "--font-space",
   display: "swap",
+  preload: false, // statistics only, below the fold
 });
 
 /** Small labels. */
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   variable: "--font-jetbrains",
   display: "swap",
 });

@@ -1,28 +1,33 @@
 import { SiteNav } from "@/components/nav/SiteNav";
 import { Hero } from "@/components/hero/Hero";
-import { site } from "@/lib/content";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { Manifesto } from "@/components/sections/Manifesto";
+import { Impact } from "@/components/sections/Impact";
+import { Journey } from "@/components/sections/Journey";
+import { Ventures } from "@/components/sections/Ventures";
+import { Timeline } from "@/components/sections/Timeline";
+import { Media } from "@/components/sections/Media";
+import { Insights } from "@/components/sections/Insights";
+import { Speaking } from "@/components/sections/Speaking";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <SiteNav />
-      <main>
+      <main id="top">
         <Hero />
-
-        {/* Phase 3 ends here. The remaining homepage sections follow after the hero is reviewed. */}
-        <section id="ventures" className="px-gutter border-t border-line py-28">
-          <p className="label text-fg-2">Chapter 02 — The ecosystem</p>
-          <p className="display mt-6 max-w-3xl text-[clamp(2.25rem,5vw,4.5rem)]">
-            Ideas become movements when people come together.
-          </p>
-          <p className="label mt-16 text-fg-2">
-            In production ·{" "}
-            <a href={`mailto:${site.email}`} className="text-fg hover:text-accent-2">
-              {site.email}
-            </a>
-          </p>
-        </section>
+        <Manifesto />
+        <Impact />
+        <Journey />
+        <Ventures />
+        <Timeline />
+        <Media />
+        <Insights />
+        <Speaking />
       </main>
+      <Contact />
     </>
   );
 }

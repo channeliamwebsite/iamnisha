@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { hero } from "@/lib/content";
 import { ease, easeExpo, intro } from "@/lib/motion";
+import { useLowPower } from "@/lib/use-low-power";
 import { FloatingPreviews } from "./FloatingPreviews";
 import { PreviewRail } from "./PreviewRail";
 
@@ -16,6 +17,10 @@ import { PreviewRail } from "./PreviewRail";
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() ?? false;
+  const lowPower = useLowPower();
+  // Continuous motion runs only while the hero is on screen, and never on low-power devices.
+  const inView = useInView(ref, { amount: 0.05 });
+  const calm = reduce || lowPower;
 
   // Pointer parallax (fine pointers only), smoothed.
   const rawX = useMotionValue(0);
@@ -32,7 +37,7 @@ export function Hero() {
   const portraitX = useTransform(mx, (v) => v * -8);
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== "mouse") return;
+    if (calm || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
     rawX.set(((e.clientX - r.left) / r.width) * 2 - 1);
     rawY.set(((e.clientY - r.top) / r.height) * 2 - 1);
@@ -70,7 +75,7 @@ export function Hero() {
       </div>
 
       {/* ---------- Floating ventures (tablet & desktop) ---------- */}
-      <FloatingPreviews mx={mx} my={my} reduce={reduce} />
+      <FloatingPreviews mx={mx} my={my} reduce={reduce} still={calm || !inView} />
 
       {/* ---------- Portrait ---------- */}
       <motion.div
@@ -207,9 +212,9 @@ export function Hero() {
       {/* ---------- Intro curtain (CSS, so it can never get stuck without JavaScript) ---------- */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[60] grid place-items-center bg-ink [animation:curtain_0.45s_var(--ease-cine)_0.65s_forwards]"
+        className="intro-curtain pointer-events-none fixed inset-0 z-[60] grid place-items-center bg-ink [animation:curtain_0.4s_var(--ease-cine)_0.4s_forwards]"
       >
-        <span className="block h-px w-[min(30vw,18rem)] origin-left bg-fg/40 [animation:line-draw_0.6s_var(--ease-cine)_both]" />
+        <span className="block h-px w-[min(30vw,18rem)] origin-left bg-fg/40 [animation:line-draw_0.45s_var(--ease-cine)_both]" />
       </div>
     </section>
   );

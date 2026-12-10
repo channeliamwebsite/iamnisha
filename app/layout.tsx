@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { instrumentSerif, inter, jetbrainsMono, spaceGrotesk } from "./fonts";
 import { site } from "@/lib/content";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 /** Hidden from search engines until launch: set SITE_INDEXABLE=true on the approved production deployment. */
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${instrumentSerif.variable} ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
