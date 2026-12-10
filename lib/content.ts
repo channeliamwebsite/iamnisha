@@ -52,6 +52,8 @@ export type Venture = {
   description: string;
   href: string;
   image: string;
+  /** Card call to action; defaults to "Explore project". */
+  cta?: string;
 };
 
 export const ventures: Venture[] = [
@@ -90,9 +92,9 @@ export const ventures: Venture[] = [
     title: "Strategic Business Advisory",
     domain: "Channeliam Advisory",
     tagline: "Launched 2026",
-    description:
-      "Execution-oriented support to help ambitious enterprises strengthen sales, expand markets and accelerate digital transformation.",
+    description: "Building stronger businesses through strategy, media and digital execution.",
     href: "https://iamnisha.in/work/strategic-business-advisory",
+    cta: "Explore business advisory",
     image: `${CLOUD}/v1792665531/nisha-krishnan/work/covers/q0ogr1hmzv8xz6ywapzm.png`,
   },
 ];
@@ -119,7 +121,7 @@ export const photos = {
   },
 };
 
-export const manifesto = ["I don't just tell stories.", "I build what comes next."];
+export const manifesto = ["I don’t just tell stories.", "I build what comes next."];
 
 export const stats = [
   { value: 24, suffix: "+", label: "Years in media", note: "Professional experience since 2002" },
@@ -251,7 +253,7 @@ export const insights = [
 export const insightTopics = ["Entrepreneurship", "Leadership", "Business growth", "Journalism", "Women in business", "Technology & AI"];
 
 export const quote = {
-  text: "I don't believe in leadership that merely inspires ideas. I believe in leadership that empowers people, drives execution, and creates lasting impact.",
+  text: "I don’t believe in leadership that merely inspires ideas. I believe in leadership that empowers people, drives execution, and creates lasting impact.",
   motto: "Lead with purpose. Inspire with conviction. Deliver with action.",
 };
 

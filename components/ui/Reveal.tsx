@@ -35,8 +35,8 @@ export function Reveal({
 }
 
 /**
- * Editorial heading: each line rises out of a mask when it enters the viewport.
- * Pass lines as an array; `accent` marks lines set in italic highlight blue.
+ * Section heading: each line rises out of a mask when it enters the viewport.
+ * Pass lines as an array; `accent` marks supporting lines set in muted grey.
  */
 export function SplitHeading({
   lines,
@@ -51,11 +51,11 @@ export function SplitHeading({
 }) {
   const reduce = useReducedMotion();
   return (
-    <Tag className={`display ${className}`}>
+    <Tag className={`headline ${className}`}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
           <motion.span
-            className={`block ${accent.includes(i) ? "italic text-accent-2" : ""}`}
+            className={`block ${accent.includes(i) ? "text-fg-2" : ""}`}
             initial={reduce ? false : { y: "105%" }}
             whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -72,10 +72,15 @@ export function SplitHeading({
 /** "01 — Label" eyebrow used to open every section. */
 export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
   return (
-    <p className="label flex items-center gap-3 text-fg-2">
+    <motion.p
+      className="label flex items-center gap-4 text-fg-2"
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.9, ease }}
+    >
       <span className="text-accent-2">{index}</span>
-      <span aria-hidden className="h-px w-8 bg-line" />
       {children}
-    </p>
+    </motion.p>
   );
 }

@@ -4,7 +4,7 @@ import { Reveal, SectionLabel } from "@/components/ui/Reveal";
 
 export function Impact() {
   return (
-    <section id="impact" aria-labelledby="impact-title" className="px-gutter py-[clamp(5rem,12vw,10rem)]">
+    <section id="impact" aria-labelledby="impact-title" className="px-gutter relative pb-[clamp(4rem,8vw,7rem)] pt-[clamp(1.5rem,3vw,2.5rem)]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionLabel index="01">Impact</SectionLabel>
         <h2 id="impact-title" className="label max-w-xs text-right text-fg-2">
@@ -25,7 +25,7 @@ export function Impact() {
               <span className="label block text-fg">{s.label}</span>
               <span className="mt-2 block text-[0.8125rem] leading-snug text-fg-2">{s.note}</span>
             </dt>
-            <dd className="order-1 font-grotesk text-[clamp(2.125rem,10vw,4.5rem)] font-normal lg:text-[clamp(3rem,5vw,5.5rem)] leading-none tracking-[-0.04em]">
+            <dd className="order-1 text-[clamp(2rem,8.5vw,4.25rem)] font-light lg:text-[clamp(2.75rem,4.2vw,4.75rem)] leading-none tracking-[-0.04em]">
               <CountUp value={s.value} suffix={s.suffix} />
             </dd>
           </Reveal>

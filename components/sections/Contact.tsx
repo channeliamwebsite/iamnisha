@@ -6,16 +6,16 @@ export function Contact() {
     <footer id="contact" className="relative overflow-hidden border-t border-line">
       <div aria-hidden className="pointer-events-none absolute bottom-[-40%] left-1/2 aspect-square w-[min(140vw,80rem)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(65_105_225/0.22),rgb(65_105_225/0.05)_60%,transparent)]" />
 
-      <div className="px-gutter relative flex min-h-svh flex-col justify-between pb-10 pt-[clamp(6rem,14vw,10rem)]">
+      <div className="px-gutter relative flex min-h-svh flex-col justify-between pb-10 pt-[clamp(4.5rem,9vw,7.5rem)]">
         <div>
           <p className="label text-fg-2">
             <span className="text-accent-2">08</span> — Contact
           </p>
           <SplitHeading
             as="h2"
-            lines={["Let's build", "something that", "matters."]}
+            lines={["Let’s build", "something that", "matters."]}
             accent={[2]}
-            className="mt-8 text-[clamp(3.25rem,11vw,11rem)] leading-[0.86]"
+            className="mt-8 text-[clamp(2.75rem,8.5vw,8.75rem)] leading-[0.94]"
           />
           <Reveal delay={0.3}>
             <p className="mt-10 max-w-sm text-[1.0625rem] leading-relaxed text-fg-2">Every meaningful journey begins with a conversation.</p>

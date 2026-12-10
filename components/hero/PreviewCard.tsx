@@ -16,7 +16,7 @@ export function PreviewCard({ venture, sizes, active }: { venture: Venture; size
         <span className="size-1 rounded-full bg-fg/25" />
         <span className="size-1 rounded-full bg-fg/25" />
         <span className="size-1 rounded-full bg-fg/25" />
-        <span className="ml-2 truncate font-mono text-[0.5rem] tracking-[0.08em] text-fg-2">{venture.domain}</span>
+        <span className="ml-2 truncate text-[0.5rem] tracking-[0.06em] text-fg-2">{venture.domain}</span>
       </div>
       <div className="relative aspect-[16/9]">
         <Image
@@ -28,7 +28,7 @@ export function PreviewCard({ venture, sizes, active }: { venture: Venture; size
         />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
         <span className="label absolute right-2 top-2 text-[0.5625rem] text-fg/70">{venture.index}</span>
-        <span className="display absolute bottom-2 left-2.5 right-2 text-[1.05rem] leading-tight text-fg">
+        <span className="absolute bottom-2 left-2.5 right-2 text-[0.875rem] font-semibold leading-tight tracking-[-0.02em] text-fg">
           {venture.title}
         </span>
       </div>

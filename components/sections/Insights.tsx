@@ -7,12 +7,12 @@ const formatDate = (iso: string) =>
 
 export function Insights() {
   return (
-    <section id="insights" aria-labelledby="insights-title" className="px-gutter py-[clamp(5rem,12vw,10rem)]">
+    <section id="insights" aria-labelledby="insights-title" className="px-gutter py-[clamp(4rem,8vw,7rem)]">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <div>
           <SectionLabel index="06">Thoughts & insights</SectionLabel>
           <div id="insights-title">
-            <SplitHeading lines={["Commentary on media,", "leadership and growth."]} accent={[1]} className="mt-8 max-w-5xl text-[clamp(2.5rem,6vw,6rem)]" />
+            <SplitHeading lines={["Commentary on media,", "leadership and growth."]} accent={[1]} className="mt-8 max-w-5xl text-[clamp(2.125rem,4.8vw,4.75rem)]" />
           </div>
         </div>
         <a href="https://iamnisha.in/editorial-insights" className="label group inline-flex items-center gap-3 text-fg-2 hover:text-fg">
@@ -46,8 +46,8 @@ export function Insights() {
                 <span className="text-accent-2">{a.category}</span>
                 <time dateTime={a.date}>{formatDate(a.date)}</time>
               </p>
-              <h3 className={`display mt-4 leading-[1.05] ${i === 0 ? "text-[clamp(2rem,3.4vw,3.25rem)]" : "text-[clamp(1.75rem,2.4vw,2.375rem)]"}`}>
-                <a href={a.href} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-700 ease-cine after:absolute after:inset-0 group-hover:bg-[length:100%_1px]">
+              <h3 className={`mt-4 font-semibold leading-[1.15] tracking-[-0.025em] ${i === 0 ? "text-[clamp(1.625rem,2.5vw,2.375rem)]" : "text-[clamp(1.375rem,1.8vw,1.75rem)]"}`}>
+                <a href={a.href} className="transition-colors duration-500 after:absolute after:inset-0 group-hover:text-accent-2">
                   {a.title}
                 </a>
               </h3>

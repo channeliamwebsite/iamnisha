@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { instrumentSerif, inter, jetbrainsMono, spaceGrotesk } from "./fonts";
+import { inter } from "./fonts";
 import { site } from "@/lib/content";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={inter.variable}
     >
       <body>
         <Providers>{children}</Providers>

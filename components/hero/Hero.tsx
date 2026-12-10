@@ -151,12 +151,12 @@ export function Hero() {
           </span>
         </p>
 
-        <h1 className="display mt-5 text-[clamp(2.75rem,11.5vw,3.75rem)] md:text-[clamp(3.25rem,7vw,5rem)] lg:text-[clamp(3.5rem,5.4vw,6.25rem)]">
+        <h1 className="headline mt-5 text-[clamp(2.5rem,10.5vw,3.5rem)] md:text-[clamp(3rem,6vw,4.5rem)] lg:text-[clamp(3rem,4.1vw,4.75rem)]">
           <span className="sr-only">{hero.name} — </span>
           {hero.lines.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span
-                className={`block ${i === hero.lines.length - 1 ? "italic text-accent-2" : ""}`}
+                className={`block ${i === hero.lines.length - 1 ? "text-accent-2" : ""}`}
                 initial={reduce ? false : { y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ delay: intro.copy + 0.25 + i * 0.1, duration: 1.2, ease: easeExpo }}

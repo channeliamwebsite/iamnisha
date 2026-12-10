@@ -7,16 +7,16 @@ export function Media() {
   const logos = [...pressLogos, ...pressLogos]; // doubled for a seamless loop
 
   return (
-    <section id="media" aria-labelledby="media-title" className="py-[clamp(5rem,12vw,10rem)]">
+    <section id="media" aria-labelledby="media-title" className="py-[clamp(4rem,8vw,7rem)]">
       <div className="px-gutter">
         <SectionLabel index="05">Media & recognition</SectionLabel>
         <div id="media-title">
-          <SplitHeading lines={["Stories that spark", "conversations."]} accent={[1]} className="mt-8 max-w-5xl text-[clamp(2.75rem,7vw,7rem)]" />
+          <SplitHeading lines={["Stories that spark", "conversations."]} accent={[1]} className="mt-8 max-w-5xl text-[clamp(2.25rem,5.6vw,5.75rem)]" />
         </div>
       </div>
 
       {/* Featured-in marquee */}
-      <div className="group relative mt-[clamp(3rem,7vw,5rem)] overflow-hidden border-y border-line py-8 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+      <div className="group relative mt-[clamp(2rem,4vw,3.5rem)] overflow-hidden border-y border-line py-8 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
         <p className="sr-only">Featured in: {pressLogos.map((l) => l.name).join(", ")}</p>
         <ul aria-hidden className="flex w-max animate-[marquee_40s_linear_infinite] items-center gap-16 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {logos.map((l, i) => (
@@ -27,7 +27,7 @@ export function Media() {
         </ul>
       </div>
 
-      <div className="px-gutter mt-[clamp(3rem,7vw,6rem)] grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-[5vw]">
+      <div className="px-gutter mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-[5vw]">
         {/* Video preview — opens on YouTube; no player is loaded until the visitor asks for it */}
         <Reveal>
           <a href={video.href} target="_blank" rel="noopener noreferrer" className="group block">
@@ -50,7 +50,7 @@ export function Media() {
               </span>
               <p className="label absolute bottom-5 left-5 text-fg/80">Watch on YouTube ↗</p>
             </div>
-            <p className="display mt-6 text-3xl">{video.title}</p>
+            <p className="mt-6 text-2xl font-semibold tracking-[-0.02em]">{video.title}</p>
           </a>
 
           <div className="mt-16">
@@ -58,7 +58,7 @@ export function Media() {
             <ul className="mt-6 border-t border-line">
               {recognitions.map((r) => (
                 <li key={r.title} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-4 text-[0.9375rem]">
-                  <span className="font-grotesk text-fg-2">{r.year}</span>
+                  <span className="tabular-nums text-fg-2">{r.year}</span>
                   <span>{r.title}</span>
                 </li>
               ))}
@@ -84,7 +84,7 @@ export function Media() {
                       {c.outlet}
                       {c.year && <span className="text-fg-2"> · {c.year}</span>}
                     </span>
-                    <span className="display mt-2 block text-[1.5rem] leading-[1.15] transition-transform duration-500 ease-cine group-hover:translate-x-2">
+                    <span className="mt-2 block text-[1.1875rem] font-medium leading-[1.35] tracking-[-0.015em] transition-transform duration-500 ease-cine group-hover:translate-x-2">
                       {c.title}
                     </span>
                   </span>

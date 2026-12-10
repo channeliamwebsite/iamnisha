@@ -132,7 +132,7 @@ function FloatingCard({
                   <span>{venture.index} / Venture</span>
                   <span className="text-accent-2">{venture.tagline}</span>
                 </p>
-                <p className="display mt-3 text-2xl leading-tight">{venture.title}</p>
+                <p className="headline mt-3 text-[1.375rem] leading-tight">{venture.title}</p>
                 <p className="mt-2 text-[0.8125rem] leading-relaxed text-fg-2">{venture.description}</p>
                 <p className="label mt-4 text-fg">Explore venture →</p>
               </motion.div>

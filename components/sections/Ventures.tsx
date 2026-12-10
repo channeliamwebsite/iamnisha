@@ -20,19 +20,19 @@ export function Ventures() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   return (
-    <section id="ventures" aria-labelledby="ventures-title" className="py-[clamp(5rem,12vw,10rem)]">
+    <section id="ventures" aria-labelledby="ventures-title" className="py-[clamp(4rem,8vw,7rem)]">
       <div className="px-gutter">
         <SectionLabel index="03">The ecosystem</SectionLabel>
         <div id="ventures-title">
           <SplitHeading
             lines={["Ideas become movements", "when people come together."]}
             accent={[1]}
-            className="mt-8 max-w-6xl text-[clamp(2.75rem,7vw,7rem)]"
+            className="mt-8 max-w-6xl text-[clamp(2.25rem,5.6vw,5.75rem)]"
           />
         </div>
       </div>
 
-      <div ref={ref} className="px-gutter mt-[clamp(3rem,7vw,6rem)]">
+      <div ref={ref} className="px-gutter mt-[clamp(2rem,4vw,3.5rem)]">
         {ventures.map((v, i) => (
           <VentureCard key={v.index} venture={v} i={i} total={ventures.length} progress={scrollYProgress} />
         ))}
@@ -74,7 +74,7 @@ function VentureCard({ venture, i, total, progress }: { venture: Venture; i: num
 
         <div className="relative flex items-start justify-between gap-6">
           <p className="label flex items-center gap-2.5 text-fg/80">
-            <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: `rgb(${tint})`, boxShadow: `0 0 12px rgb(${tint})` }} />
+            <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: `rgb(${tint})` }} />
             <span className="text-fg">{venture.index}</span> / {String(total).padStart(2, "0")} — {venture.tagline}
           </p>
           <span className="relative block h-10 w-28 sm:h-12 sm:w-36">
@@ -83,7 +83,7 @@ function VentureCard({ venture, i, total, progress }: { venture: Venture; i: num
         </div>
 
         <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <h3 className="display text-[clamp(2.75rem,8vw,8.5rem)] leading-[0.9]">{venture.title}</h3>
+          <h3 className="headline text-[clamp(2.5rem,6vw,6.5rem)] leading-[0.95]">{venture.title}</h3>
           <div className="lg:pb-3">
             <p className="max-w-md text-[0.9375rem] leading-relaxed text-fg/80 sm:text-base">{venture.description}</p>
             <span className="label mt-8 inline-flex items-center gap-4 text-fg">
@@ -95,7 +95,7 @@ function VentureCard({ venture, i, total, progress }: { venture: Venture; i: num
                   <path d="M2 8h11M9 4l4 4-4 4" />
                 </svg>
               </span>
-              Explore project
+              {venture.cta ?? "Explore project"}
             </span>
           </div>
         </div>

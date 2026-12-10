@@ -99,8 +99,8 @@ export function SiteNav() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className={`display block leading-none tracking-[-0.01em] transition-[font-size] duration-500 ease-cine ${
-                compact ? "text-[1.5rem]" : "text-[1.75rem] sm:text-[2.125rem]"
+              className={`block font-semibold leading-none tracking-[-0.035em] transition-[font-size] duration-500 ease-cine ${
+                compact ? "text-[1.25rem]" : "text-[1.375rem] sm:text-[1.625rem]"
               }`}
             >
               Nisha Krishnan<span className="text-accent">.</span>
@@ -215,7 +215,7 @@ export function SiteNav() {
                       onClick={() => setOpen(false)}
                       className="group flex items-baseline justify-between py-3.5"
                     >
-                      <span className="display text-[clamp(2.5rem,13vw,3.5rem)] transition-colors group-active:text-accent-2">
+                      <span className="headline text-[clamp(2.25rem,11vw,3rem)] transition-colors group-active:text-accent-2">
                         {item.label}
                       </span>
                       <span className="label text-fg-2">0{i + 1}</span>

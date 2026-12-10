@@ -17,19 +17,19 @@ export function Journey() {
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-[clamp(5rem,12vw,10rem)]">
+    <section id="about" aria-labelledby="about-title" className="relative py-[clamp(4rem,8vw,7rem)]">
       <div className="px-gutter">
         <SectionLabel index="02">The journey beyond journalism</SectionLabel>
         <div id="about-title">
           <SplitHeading
             lines={["From telling stories", "to building ecosystems."]}
             accent={[1]}
-            className="mt-8 max-w-5xl text-[clamp(2.75rem,7vw,7rem)]"
+            className="mt-8 max-w-5xl text-[clamp(2.25rem,5.6vw,5.75rem)]"
           />
         </div>
       </div>
 
-      <div className="px-gutter mt-[clamp(3rem,8vw,7rem)] lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-[6vw]">
+      <div className="px-gutter mt-[clamp(2rem,4vw,3.5rem)] lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-[6vw]">
         {/* Chapters */}
         <ol>
           {chapters.map((c, i) => (
@@ -113,7 +113,7 @@ function ChapterText({ chapter, index, onActive }: { chapter: Chapter; index: nu
   }, [inView, index, onActive]);
 
   return (
-    <li ref={ref} className="flex min-h-[70svh] flex-col justify-center border-t border-line py-14 first:border-t-0 lg:min-h-svh lg:py-0">
+    <li ref={ref} className="flex flex-col justify-center border-t border-line py-12 first:border-t-0 first:pt-0 lg:min-h-[72svh] lg:py-0 lg:first:pt-0">
       {/* Mobile picture */}
       <div className="relative mb-8 aspect-[4/3] overflow-hidden border border-line lg:hidden">
         <Image src={chapter.image.src} alt={chapter.image.alt} fill sizes="100vw" className="object-cover" />
@@ -128,10 +128,9 @@ function ChapterText({ chapter, index, onActive }: { chapter: Chapter; index: nu
       >
         <p className="label flex items-center gap-3">
           <span className="text-accent-2">{chapter.index}</span>
-          <span aria-hidden className="h-px w-8 bg-line" />
           <span className="text-fg-2">{chapter.years}</span>
         </p>
-        <h3 className="display mt-6 text-[clamp(2.5rem,5vw,4.5rem)]">{chapter.title}</h3>
+        <h3 className="headline mt-6 text-[clamp(2rem,3.6vw,3.5rem)]">{chapter.title}</h3>
         <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-fg-2">{chapter.text}</p>
       </motion.div>
     </li>

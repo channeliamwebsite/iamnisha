@@ -16,10 +16,7 @@
   --color-line: rgb(255 255 255 / 0.12);
 
   /* Type */
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-grotesk: var(--font-space), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Motion */
   --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
@@ -63,19 +60,20 @@ footer[id] {
 
 /* Small uppercase monospace labels */
 @utility label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-/* Oversized editorial display */
-@utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+/* Section headings: authoritative sans, tight tracking (corporate editorial) */
+@utility headline {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 @utility px-gutter {
